@@ -1,0 +1,430 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  body {
+    height: 100vh;
+    background-image: url("./background/background.jpeg");
+    background-repeat: no-repeat;
+    background-size: cover;
+    overflow: hidden;
+  }
+  .container {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .calender {
+    backdrop-filter: invert(1);
+    -webkit-backdrop-filter: invert(1);
+    width: 450px;
+
+    height: 550px;
+    border-radius: 10px;
+    box-shadow: 4px 4px 8px rgb(234, 228, 228, 0.64);
+  }
+  .month {
+    width: 100%;
+    /*height: 120px;*/
+    /*background-color: lightseagreen;*/
+    /*background-color: rgba(182, 182, 182, 0.89);*/
+    /*display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;*/
+    border-radius: 10px 10px 0 0;
+  }
+  .weekdays {
+    width: 100%;
+    height: 50px;
+    display: flex;
+  }
+
+  .weekdays div {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .days {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    padding: 2px;
+  }
+
+  .days div {
+    font-size: 14px;
+    margin: 3px;
+    width: 57.5px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .days div:hover:not(.empty) {
+    /*border: 2px solid rgb(82, 248, 41);*/
+    cursor: pointer;
+    border-radius: 50%;
+    background: linear-gradient(293deg, #052af8, #fbf7f7);
+  }
+  .empty {
+    color: rgb(128, 125, 125);
+  }
+  .today {
+    background: linear-gradient(128deg, black, #f8f2f2);
+    color: white;
+    border-radius: 50%;
+    border: 0.5px inset black;
+  }
+  .monthActive {
+    color: rgb(0, 0, 0);
+  }
+  .dayoftheevent {
+    color: white;
+    background: linear-gradient(45deg, #2f02ff, #ff2929);
+    border-radius: 50%;
+  }
+  .time {
+    /*margin: 5px 0;*/
+    padding: 5px 8px 0;
+    font-weight: bold;
+    font-size: 1.5rem;
+  }
+  p {
+    padding: 0 10px 15px;
+    color: blue;
+    font-size: 1rem;
+    border-bottom: 0.5px solid #00000069;
+  }
+  .btns {
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+  }
+  .btns #left,
+  #right {
+    cursor: pointer;
+    font-size: 2rem;
+  }
+  .monthOftheYear {
+    font-size: 1.5rem;
+    padding: 8px 0;
+  }
+
+  .LEFT {
+    height: 550px;
+    width: 50%;
+    z-index: 2;
+    position: absolute;
+    left: 0;
+    background: #f8e5c8;
+    border-radius: 10px 0px 0px 10px;
+    transition: 0.5s cubic-bezier(0.47, 0, 0.75, 0.72);
+    display: none;
+  }
+  .display {
+    display: block;
+  }
+  .addEvents {
+    text-align: center;
+    padding: 5px;
+    /*display: block;*/
+  }
+
+  .close-event {
+    cursor: pointer;
+    font-size: 1.5rem;
+  }
+
+  .close-event:hover {
+    opacity: 0.5;
+  }
+
+  /*-------------------------------------------------*/
+  :root {
+    --primary-clr: #4549478c;
+    --bcg-addEvent-btn: #4549478c;
+    --border-addEvent-btn: #4549478c;
+    --bcg-todo: #f8e5c8;
+    --bcg-today: linear-gradient(128deg, black, #f8f2f2);
+    --bcg-dayoftheevent: linear-gradient(45deg, #2f02ff, #ff2929);
+
+  }
+  .left .today-date {
+    width: 100%;
+    /*height: 50px;*/
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: space-between;
+    /*padding: 0 40px;
+     padding-left: 70px;*/
+    /*margin-top: 25px;*/
+    /*margin-bottom: 20px;*/
+    text-transform: capitalize;
+    margin: 20px 0;
+  }
+
+  .left .today-date .event-day {
+    font-size: 2rem;
+    font-weight: 500;
+  }
+  .left .today-date .event-date {
+    font-size: 1rem;
+    font-weight: 400;
+    color: #878895;
+  }
+
+  .events {
+    width: 100%;
+    height: 100%;
+    max-height: 600px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    /*padding: 200px 0;*/
+  }
+  /*^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^*/
+  .events .event {
+    position: relative;
+    /*width: 95%;*/
+    min-height: 70px;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 5px;
+    /*padding: 0 20px;
+    padding-left: 50px;*/
+    color: #fff;
+    background: linear-gradient(90deg, #3f4458, transparent);
+    cursor: pointer;
+  }
+  /* even event */
+  .events .event:nth-child(even) {
+    background: transparent;
+  }
+  .events .event:hover {
+    background: linear-gradient(90deg, var(--primary-clr), transparent);
+  }
+
+  .events .event .title {
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+  }
+  .events .event .title .event-title {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-left: 20px;
+  }
+  .events .event i {
+    color: var(--primary-clr);
+    font-size: 0.5rem;
+  }
+  .events .event:hover i {
+    color: #fff;
+  }
+  .events .event .event-time {
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: #878895;
+    /*margin-left: 15px;*/
+    pointer-events: none;
+  }
+
+  .events .event:hover .event-time {
+    color: #fff;
+  }
+  /* add tick in event after */
+  .events .event::after {
+    content: "✓";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    font-size: 3rem;
+    line-height: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.3;
+    color: var(--primary-clr);
+    transform: translateY(-50%);
+  }
+  .events .event:hover::after {
+    display: flex;
+  }
+  .add-event {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #878895;
+    border: 2px solid #878895;
+    opacity: 0.5;
+    border-radius: 50%;
+    background-color: transparent;
+    cursor: pointer;
+  }
+  .add-event:hover {
+    opacity: 1;
+  }
+
+  .add-event i {
+    pointer-events: none;
+  }
+  .events .no-event {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: #878895;
+
+    padding: 200px 0;
+  }
+  .add-event-wrapper {
+    position: absolute;
+    /*bottom: 100px;*/
+    bottom: 60px;
+    /*left: 50%;
+width: 90%;*/
+    max-height: 0;
+    overflow: hidden;
+    border-radius: 5px 5px 0 0;
+    background-color: #fff;
+    /*transform: translateX(-50%);*/
+    transition: max-height 0.5s ease;
+  }
+  .add-event-wrapper.active {
+    max-height: 300px;
+  }
+  .add-event-header {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    color: #373c4f;
+    border-bottom: 1px solid #f5f5f5;
+  }
+  .add-event-header .close {
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  .add-event-header .close:hover {
+    color: var(--primary-clr);
+  }
+  .add-event-header .title {
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+  .add-event-body {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 0;
+  }
+  .add-event-body .add-event-input {
+    width: 100%;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .add-event-body .add-event-input input {
+    width: 100%;
+    height: 100%;
+    outline: none;
+    border: none;
+    border-bottom: 1px solid #f5f5f5;
+    padding: 0 10px;
+    font-size: 1rem;
+    font-weight: 400;
+    color: #373c4f;
+  }
+  .add-event-body .add-event-input input::placeholder {
+    color: #a5a5a5;
+  }
+  .add-event-body .add-event-input input:focus {
+    border-bottom: 1px solid var(--primary-clr);
+  }
+  .add-event-body .add-event-input input:focus::placeholder {
+    color: var(--primary-clr);
+  }
+  .add-event-footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+  }
+  .add-event-footer .add-event-btn {
+    height: 40px;
+    font-size: 1rem;
+    font-weight: 500;
+    outline: none;
+    border: none;
+    color: #fff;
+    background-color: var(--bcg-addEvent-btn);
+    border-radius: 5px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border: 1px solid var(--border-addEvent-btn);
+  }
+  .add-event-footer .add-event-btn:hover {
+    background-color: transparent;
+    color: var(--primary-clr);
+  }
+  /*------------------------------------*/
+  .container .todo {
+    /*display: flex;
+justify-content: space-between;*/
+    /*position: absolute;
+z-index: 2;
+/*color: red;*/
+  }
+
+  /*.RIGHT{
+    height: 550px;
+    width: 50%;
+    z-index: 2;
+    position: absolute;
+    right: 0;
+    background: #4c4b4a;
+    border-radius: 0px 10px 10px 0px;
+    transition: 0.2s cubic-bezier(0.47, 0, 0.75, 0.72);
+    display: none;
+  }*/
+
+  @media (max-width: 470px){
+    body{
+      transform: scale(0.78);
+    }
+    .time{
+      padding: 4px 20px 0;
+    }
+    p{
+      padding: 0 20px 15px;
+    }
+    .LEFT{
+      background: linear-gradient(50deg, #efe1ae, #e6c0c0);
+    }
+  }
